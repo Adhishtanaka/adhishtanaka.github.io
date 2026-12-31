@@ -11,8 +11,8 @@
   <meta name="theme-color" content="#16382a">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://adhishtanaka.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="alternate icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico?v=2" type="image/x-icon">
 
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Adhishtanaka Kulasooriya">
@@ -140,7 +140,7 @@
       <p class="more"><a href="https://github.com/adhishtanaka?tab=repositories">All repositories on GitHub</a></p>
     </section>
     <section>
-      <h2>Models</h2>
+      <h2>LLM / ML Models</h2>
       <ul id="models" class="cards"><li class="muted">Loading models from Hugging Face…</li></ul>
       <p class="more"><a href="https://huggingface.co/Adhishtanaka">All models on Hugging Face</a></p>
     </section>
@@ -204,7 +204,7 @@
       'guardian-installer',
       'guardian-privacy'
     ]);
-    const CACHE_TTL = 1000 * 60 * 60; // Refresh GitHub and Hugging Face data after one hour.
+    const CACHE_TTL = 1000 * 60 * 60 * 24; // Refresh GitHub and Hugging Face data after one day.
 
     function readCache(key) {
       try { const value=JSON.parse(localStorage.getItem(key)); return value?.data ? value : null; }
@@ -218,13 +218,15 @@
       document.getElementById('projects').innerHTML=repos
         .filter(r=>r.stargazers_count>0&&!r.fork&&!HIDDEN_REPOSITORIES.has(r.name))
         .sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at))
-        .map(r=>`<li><div class="row"><h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>${r.stargazers_count?`<span class="stars" aria-label="${r.stargazers_count} stars">★ ${r.stargazers_count}</span>`:''}</div><p class="muted">${esc(r.description||'')}</p><span class="lang">${esc(r.language||'')}</span></li>`).join('');
+        .map(r=>`<li><div class="row"><h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>${r.stargazers_count?`<span class="stars" aria-label="${r.stargazers_count} stars">★ ${r.stargazers_count}</span>`:''}</div><p class="muted">${esc(r.description||'')}</p><span class="lang">${[esc(r.language||''),r.forks_count?`${r.forks_count} ${r.forks_count===1?'fork':'forks'}`:''].filter(Boolean).join(' · ')}</span></li>`).join('');
     }
 
+    // Hugging Face has no task set for these models, so label them here.
+    const MODEL_LABELS = { 'Adhishtanaka/llama_3.2_1b_SQL': 'Fine-tuned LLM · text to SQL' };
     function renderModels(models) {
       document.getElementById('models').innerHTML=models
         .sort((a,b)=>b.downloadsAllTime-a.downloadsAllTime)
-        .map(m=>`<li><div class="row"><h3><a href="https://huggingface.co/${esc(m.id)}">${esc(m.id.split('/')[1])}</a></h3>${m.downloadsAllTime?`<span class="stars" aria-label="${m.downloadsAllTime} downloads">↓ ${m.downloadsAllTime.toLocaleString('en')}</span>`:''}</div><span class="lang">${esc((m.pipeline_tag||'').replaceAll('-',' '))}</span></li>`).join('');
+        .map(m=>`<li><div class="row"><h3><a href="https://huggingface.co/${esc(m.id)}">${esc(m.id.split('/')[1])}</a></h3>${m.downloadsAllTime?`<span class="stars" aria-label="${m.downloadsAllTime} downloads">↓ ${m.downloadsAllTime.toLocaleString('en')}</span>`:''}</div><span class="lang">${esc(MODEL_LABELS[m.id]||`ML model${m.pipeline_tag?` · ${m.pipeline_tag.replaceAll('-',' ')}`:''}`)}</span></li>`).join('');
     }
     function load(key,url,listId,render) {
       const cached=readCache(key);
