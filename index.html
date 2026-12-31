@@ -108,6 +108,8 @@
     .cards p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .stars{color:#16382a;font-weight:600;white-space:nowrap}
     .lang{margin-top:auto;color:#24704b;font-size:13px}
+    .forks{float:right;color:#16382a;font-size:16px;font-weight:600;line-height:1.3}
+    .forks svg{vertical-align:-1px}
     .more{margin-top:20px}
     footer{margin-top:64px}
     @media(min-width:900px){
@@ -216,11 +218,12 @@
       try { localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data})); }
       catch { /* The page still works when storage is unavailable. */ }
     }
+    const FORK_ICON = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>';
     function renderRepositories(repos) {
       document.getElementById('projects').innerHTML=repos
         .filter(r=>r.stargazers_count>0&&!r.fork&&!HIDDEN_REPOSITORIES.has(r.name))
         .sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at))
-        .map(r=>`<li><div class="row"><h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>${r.stargazers_count?`<span class="stars" aria-label="${r.stargazers_count} stars">★ ${r.stargazers_count}</span>`:''}</div><p class="muted">${esc(r.description||'')}</p><span class="lang">${[esc(r.language||''),r.forks_count?`${r.forks_count} ${r.forks_count===1?'fork':'forks'}`:''].filter(Boolean).join(' · ')}</span></li>`).join('');
+        .map(r=>`<li><div class="row"><h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>${r.stargazers_count?`<span class="stars" aria-label="${r.stargazers_count} stars">★ ${r.stargazers_count}</span>`:''}</div><p class="muted">${esc(r.description||'')}</p><span class="lang">${esc(r.language||'')}${r.forks_count?`<span class="forks" role="img" aria-label="Forks: ${r.forks_count}">${FORK_ICON} ${r.forks_count}</span>`:''}</span></li>`).join('');
     }
 
     // Hugging Face has no task set for these models, so label them here.
