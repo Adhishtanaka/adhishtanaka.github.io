@@ -113,9 +113,14 @@
     .more{margin-top:20px}
     footer{margin-top:64px}
     @media(min-width:900px){
-      body{display:grid;grid-template-columns:320px 1fr;align-items:start;background:linear-gradient(90deg,#16382a 320px,#f4f6f3 320px)}
+      body{display:grid;grid-template-columns:320px 1fr;align-items:start;background:linear-gradient(90deg,#16382a 320px,#f4f6f3 320px) #f4f6f3}
       header{padding:48px 32px}
       main{padding:48px 56px}
+    }
+    /* Liyawela vine, only where there is room beside the text. */
+    @media(min-width:1100px){
+      body{background:url(liyawela.svg) right 12px top/160px repeat-y,linear-gradient(90deg,#16382a 320px,#f4f6f3 320px) #f4f6f3}
+      main{padding-right:200px;max-width:1104px}
     }
     /* Pin the panel only when it fits, so it never needs its own scrollbar. */
     @media(min-width:900px) and (min-height:700px){header{position:sticky;top:0}}
