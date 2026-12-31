@@ -24,7 +24,7 @@ This is the personal portfolio website of Adhishtanaka Thiramithu Kulasooriya, a
 ## Site Structure & Navigation
 - **Single-page portfolio**: Semantic HTML with a profile side panel and one content column
 - **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- **Visual Design**: Dark green side panel, light background with a Sri Lankan liyawela vine, white project cards
+- **Visual Design**: Dark green night theme with a slowly turning Sri Lankan moonstone (sandakada pahana)
 - **Performance Optimized**: Static HTML, CSS, and JavaScript deployed through GitHub Pages
 
 ## Key Sections
