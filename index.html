@@ -100,12 +100,12 @@
     .muted{color:#56605a;font-size:14px}
     .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;align-items:baseline}
     .list li{padding:16px 0;border-top:1px solid #d3dad5}
-    #projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-    #projects li{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #d3dad5;border-radius:10px}
-    #projects .row{flex-wrap:nowrap}
-    #projects h3 a{text-decoration:none}
-    #projects h3 a:hover{text-decoration:underline}
-    #projects p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+    .cards li{display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid #d3dad5;border-radius:10px}
+    .cards .row{flex-wrap:nowrap}
+    .cards h3 a{text-decoration:none}
+    .cards h3 a:hover{text-decoration:underline}
+    .cards p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .stars{color:#16382a;font-weight:600;white-space:nowrap}
     .lang{margin-top:auto;color:#24704b;font-size:13px}
     .more{margin-top:20px}
@@ -136,8 +136,13 @@
   <main>
     <section>
       <h2>Projects</h2>
-      <ul id="projects"><li class="muted">Loading projects from GitHub…</li></ul>
+      <ul id="projects" class="cards"><li class="muted">Loading projects from GitHub…</li></ul>
       <p class="more"><a href="https://github.com/adhishtanaka?tab=repositories">All repositories on GitHub</a></p>
+    </section>
+    <section>
+      <h2>Models</h2>
+      <ul id="models" class="cards"><li class="muted">Loading models from Hugging Face…</li></ul>
+      <p class="more"><a href="https://huggingface.co/Adhishtanaka">All models on Hugging Face</a></p>
     </section>
     <section>
       <h2>Experience</h2>
@@ -199,8 +204,7 @@
       'guardian-installer',
       'guardian-privacy'
     ]);
-    const CACHE_TTL = 1000 * 60 * 60; // Refresh GitHub data after one hour.
-    const REPOS_CACHE_KEY = 'portfolio_github_repos_v1';
+    const CACHE_TTL = 1000 * 60 * 60; // Refresh GitHub and Hugging Face data after one hour.
 
     function readCache(key) {
       try { const value=JSON.parse(localStorage.getItem(key)); return value?.data ? value : null; }
@@ -217,12 +221,22 @@
         .map(r=>`<li><div class="row"><h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>${r.stargazers_count?`<span class="stars" aria-label="${r.stargazers_count} stars">★ ${r.stargazers_count}</span>`:''}</div><p class="muted">${esc(r.description||'')}</p><span class="lang">${esc(r.language||'')}</span></li>`).join('');
     }
 
-    const cached=readCache(REPOS_CACHE_KEY);
-    if(cached) renderRepositories(cached.data);
-    if(!cached||Date.now()-cached.savedAt>=CACHE_TTL) fetch('https://api.github.com/users/adhishtanaka/repos?sort=pushed&per_page=100')
-      .then(r=>{if(!r.ok)throw Error();return r.json()})
-      .then(repos=>{writeCache(REPOS_CACHE_KEY,repos);renderRepositories(repos)})
-      .catch(()=>{if(!cached)document.getElementById('projects').innerHTML='<li class="muted">Could not load projects right now. See them on GitHub below.</li>'});
+    function renderModels(models) {
+      document.getElementById('models').innerHTML=models
+        .sort((a,b)=>b.downloadsAllTime-a.downloadsAllTime)
+        .map(m=>`<li><div class="row"><h3><a href="https://huggingface.co/${esc(m.id)}">${esc(m.id.split('/')[1])}</a></h3>${m.downloadsAllTime?`<span class="stars" aria-label="${m.downloadsAllTime} downloads">↓ ${m.downloadsAllTime.toLocaleString('en')}</span>`:''}</div><span class="lang">${esc((m.pipeline_tag||'').replaceAll('-',' '))}</span></li>`).join('');
+    }
+    function load(key,url,listId,render) {
+      const cached=readCache(key);
+      if(cached) render(cached.data);
+      if(!cached||Date.now()-cached.savedAt>=CACHE_TTL) fetch(url)
+        .then(r=>{if(!r.ok)throw Error();return r.json()})
+        .then(data=>{writeCache(key,data);render(data)})
+        .catch(()=>{if(!cached)document.getElementById(listId).innerHTML='<li class="muted">Could not load this list right now. Use the link below.</li>'});
+    }
+
+    load('portfolio_github_repos_v1','https://api.github.com/users/adhishtanaka/repos?sort=pushed&per_page=100','projects',renderRepositories);
+    load('portfolio_hf_models_v1','https://huggingface.co/api/models?author=Adhishtanaka&expand[]=downloadsAllTime&expand[]=pipeline_tag','models',renderModels);
   </script>
 </body>
 </html>

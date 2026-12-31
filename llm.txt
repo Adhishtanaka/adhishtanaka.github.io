@@ -32,13 +32,14 @@ This is the personal portfolio website of Adhishtanaka Thiramithu Kulasooriya, a
 - **About**: Personal background, technical skills (TypeScript/Python/C#/Dart, Firebase/Appwrite/Netlify, databases, AI frameworks, web/mobile frameworks), and education (BSc Computer Science, GPA 3.70)
 - **Experience**: Associate Software Engineer at FliAi (July 2026-present), previously Junior Software Engineer through July 1, 2026, and BSc (Hons) Computer Science at NSBM Green University (2022-2026)
 - **Projects**: Dynamic showcase of GitHub repositories with descriptions, star counts, and programming languages
+- **Models**: Public Hugging Face models with all-time download counts
 - **Achievements**: Specific competitive accomplishments including AI Catalyst '26 by Innodata (top 10 of around 70 teams), TechSpire 2025 Best Achievers' Award, Innovate with Ballerina hackathon (top 10), NSBM GreenEXE 4.0 (1st Place), NSBM GreenEXE 3.0 (1st Runner Up), InteliHack 5.0 (2nd Runner Up)
 - **Contact**: Direct email contact via kulasoooriyaa@gmail.com
 
 ## Technologies Used
 - **Frontend**: Semantic HTML5, responsive CSS, and vanilla JavaScript
 - **Typography**: System fonts
-- **Data Source**: GitHub REST API for live repository information
+- **Data Source**: GitHub REST API for live repository information and Hugging Face API for models
 - **Deployment**: GitHub Pages with automated deployment via GitHub Actions
 - **Version Control**: Git with GitHub for collaboration and code management
 
