@@ -111,10 +111,12 @@
     .more{margin-top:20px}
     footer{margin-top:64px}
     @media(min-width:900px){
-      body{display:grid;grid-template-columns:320px 1fr}
-      header{position:sticky;top:0;height:100vh;overflow:auto;padding:48px 32px}
+      body{display:grid;grid-template-columns:320px 1fr;align-items:start;background:linear-gradient(90deg,#16382a 320px,#f4f6f3 320px)}
+      header{padding:48px 32px}
       main{padding:48px 56px}
     }
+    /* Pin the panel only when it fits, so it never needs its own scrollbar. */
+    @media(min-width:900px) and (min-height:700px){header{position:sticky;top:0}}
   </style>
 </head>
 <body>
@@ -155,12 +157,12 @@
     <section>
       <h2>Awards</h2>
       <ul class="list">
-        <li><h3>Top 10, AI Catalyst ’26</h3><p class="muted">Team TetraNeurons placed in the top 10 of around 70 teams at Innodata’s competition.</p></li>
-        <li><h3>1st Place, GreenEXE 4.0</h3><p class="muted">NSBM’s software engineering competition.</p></li>
-        <li><h3>Best Achievers’ Award, TechSpire 2025</h3><p class="muted">NSBM Faculty of Computing, awarded to Team TetraNeurons.</p></li>
-        <li><h3>Top 10, Innovate with Ballerina 2025</h3><p class="muted">Ranked among the top ten from more than 500 teams in WSO2’s competition.</p></li>
-        <li><h3>1st Runner-up, GreenEXE 3.0 (2025)</h3><p class="muted">Placed second among more than 50 teams in NSBM’s software engineering competition.</p></li>
-        <li><h3>2nd Runner-up, IntelliHack 5.0 (2025)</h3><p class="muted">Placed third at the UCSC datathon focused on data science and machine learning.</p></li>
+        <li><div class="row"><h3>Top 10, AI Catalyst ’26</h3><span class="muted">2026</span></div><p class="muted">Team TetraNeurons placed in the top 10 of around 70 teams at Innodata’s competition.</p></li>
+        <li><div class="row"><h3>1st Place, GreenEXE 4.0</h3><span class="muted">2026</span></div><p class="muted">NSBM’s software engineering competition.</p></li>
+        <li><div class="row"><h3>Best Achievers’ Award, TechSpire</h3><span class="muted">2025</span></div><p class="muted">NSBM Faculty of Computing, awarded to Team TetraNeurons.</p></li>
+        <li><div class="row"><h3>Top 10, Innovate with Ballerina</h3><span class="muted">2025</span></div><p class="muted">Ranked among the top ten from more than 500 teams in WSO2’s competition.</p></li>
+        <li><div class="row"><h3>1st Runner-up, GreenEXE 3.0</h3><span class="muted">2025</span></div><p class="muted">Placed second among more than 50 teams in NSBM’s software engineering competition.</p></li>
+        <li><div class="row"><h3>2nd Runner-up, IntelliHack 5.0</h3><span class="muted">2025</span></div><p class="muted">Placed third at the UCSC datathon focused on data science and machine learning.</p></li>
       </ul>
     </section>
     <footer class="muted">© <span id="year"></span> Adhishtanaka Kulasooriya</footer>
